@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jarvis</title>
+<style>
+body{background:#000;color:#0ff;text-align:center;font-family:sans-serif;padding-top:80px}
+button{width:180px;height:180px;border-radius:50%;font-size:24px;background:#001a1a;color:#0ff;border:3px solid #0ff}
+</style>
+</head>
+<body>
+<h1>JARVIS</h1>
+<button onclick="start()">🎤<br>பேசுங்க</button>
+<p id="text"></p>
+<script>
+function speak(t){let s=new SpeechSynthesisUtterance(t);s.lang='ta-IN';speechSynthesis.speak(s)}
+function start(){
+let r=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
+r.lang='ta-IN';
+r.onresult=function(e){
+let c=e.results[0][0].transcript.toLowerCase();
+document.getElementById('text').innerText=c;
+if(c.includes('youtube')||c.includes('யூடியூப்')){speak('யூடியூப் திறக்கிறேன்');location.href='https://youtube.com'}
+else if(c.includes('whatsapp')||c.includes('வாட்ஸ்அப்')){speak('வாட்ஸ்அப் திறக்கிறேன்');location.href='https://wa.me'}
+else{speak('நீங்க சொன்னது '+c)}
+};
+r.start();
+}
+</script>
+</body>
+</html>
